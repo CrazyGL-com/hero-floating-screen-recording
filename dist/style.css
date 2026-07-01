@@ -1,0 +1,30 @@
+crazygl-hero[data-crazygl="floating-screen-recording"] {
+	canvas.crazygl-fsr-canvas {
+		display: block;
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.crazygl-fsr-content {
+		max-width: min(460px, 42vw);
+		color: #eef2fb;
+		padding: 0 6vw;
+
+		crazygl-heading,
+		h1 {
+			color: #ffffff;
+			letter-spacing: -0.02em;
+			line-height: 1.04;
+			text-shadow: 0 2px 24px rgba(8, 12, 28, 0.55);
+		}
+
+		crazygl-subheading,
+		p {
+			color: rgba(226, 233, 247, 0.78);
+			line-height: 1.55;
+			text-shadow: 0 1px 12px rgba(8, 12, 28, 0.5);
+		}
+	}
+}

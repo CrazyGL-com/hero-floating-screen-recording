@@ -1,0 +1,352 @@
+{
+  "name": "Floating Screen Recording",
+  "slug": "floating-screen-recording",
+  "version": 1,
+  "description": "A product demo screenshot or video floats on a screen panel with an animated cursor, a glowing motion trail, expanding click ripples, and a zoom-lens magnifier that highlights UI moments.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "three",
+    "3d",
+    "saas",
+    "demo",
+    "product",
+    "screen-recording",
+    "cursor",
+    "onboarding",
+    "screenshot",
+    "video",
+    "dashboard"
+  ],
+  "category": "Product",
+  "featured": false,
+  "poster": "/images/heroes/floating-screen-recording.png",
+  "install": {
+    "package": "@crazygl/hero-floating-screen-recording"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1180,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": true,
+    "supportsVideo": true,
+    "supportsTransparency": true,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Watch it work.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "A guided cursor walks through the product \u2014 trails, taps, and zoom-ins included. Drop in your own screenshot or demo video.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Show, don't tell.</h2><p>An animated cursor narrates your interface so visitors understand the product before they sign up.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Any screen, any demo.</h2><p>Use a static screenshot or an MP4. The panel adapts to your media's aspect \u2014 no stretching.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Watch it work.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Screen",
+        "fields": [
+          {
+            "id": "screenMedia",
+            "label": "Screen media (image or video)",
+            "type": "media",
+            "default": "https://crazygl.com/samples/screenshot-dashboard-dark-2.avif",
+            "description": "Screenshot or video shown on the floating panel. MP4/WebM auto-loop, muted, cover-fit. The panel adapts to the media's native aspect ratio."
+          },
+          {
+            "id": "screenScale",
+            "label": "Screen scale",
+            "type": "slider",
+            "default": 1.0,
+            "min": 0.5,
+            "max": 1.8,
+            "step": 0.05,
+            "description": "Overall size of the floating panel. 0.9-1.2 is the photogenic sweet spot."
+          },
+          {
+            "id": "screenTilt",
+            "label": "Screen tilt",
+            "type": "slider",
+            "default": -8,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0",
+            "description": "Pitch of the panel. Negative tilts the top toward the camera (keynote feel); positive tilts it away."
+          },
+          {
+            "id": "screenX",
+            "label": "Screen offset X",
+            "type": "slider",
+            "default": 0.35,
+            "min": -2,
+            "max": 2,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Shift the panel left/right so heading copy can sit opposite."
+          },
+          {
+            "id": "screenY",
+            "label": "Screen offset Y",
+            "type": "slider",
+            "default": 0,
+            "min": -2,
+            "max": 2,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Shift the panel up/down."
+          }
+        ]
+      },
+      {
+        "label": "Cursor & trail",
+        "fields": [
+          {
+            "id": "cursorPath",
+            "label": "Cursor path",
+            "type": "textarea",
+            "default": "0.18,0.78\n0.62,0.30 click\n0.40,0.55\n0.82,0.62 click zoom\n0.30,0.24\n0.55,0.85 click",
+            "description": "One waypoint per line: x,y in 0..1 of the screen (top-left origin). Add 'click' to fire a ripple there, 'zoom' to trigger the magnifier. The cursor loops the path."
+          },
+          {
+            "id": "followPointer",
+            "label": "Cursor follows your pointer",
+            "type": "toggle",
+            "default": false,
+            "description": "When on, the on-screen cursor tracks your real mouse instead of running the scripted path."
+          },
+          {
+            "id": "cursorSpeed",
+            "label": "Cursor speed",
+            "type": "slider",
+            "default": 1.0,
+            "min": 0.2,
+            "max": 3,
+            "step": 0.05,
+            "description": "How fast the cursor travels the path. 1 = relaxed walkthrough."
+          },
+          {
+            "id": "trailLength",
+            "label": "Trail length",
+            "type": "slider",
+            "default": 0.55,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "Length of the glowing motion trail behind the cursor. 0 = no trail."
+          },
+          {
+            "id": "trailColor",
+            "label": "Trail / cursor accent",
+            "type": "color",
+            "default": "#7cc4ff",
+            "description": "Glow colour of the cursor, its trail, and the click ripples."
+          }
+        ]
+      },
+      {
+        "label": "Clicks & zoom",
+        "fields": [
+          {
+            "id": "rippleStrength",
+            "label": "Click ripple strength",
+            "type": "slider",
+            "default": 0.8,
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05,
+            "description": "Brightness / reach of the expanding ring fired on each tagged click. 0 = no ripple."
+          },
+          {
+            "id": "rippleColor",
+            "label": "Ripple colour",
+            "type": "color",
+            "default": "#9fd8ff",
+            "description": "Colour of the expanding click ring."
+          },
+          {
+            "id": "zoomStrength",
+            "label": "Zoom lens strength",
+            "type": "slider",
+            "default": 1.6,
+            "min": 1,
+            "max": 3,
+            "step": 0.05,
+            "description": "Magnification factor of the lens at tagged 'zoom' moments. 1 = no magnification."
+          },
+          {
+            "id": "zoomRadius",
+            "label": "Zoom lens radius",
+            "type": "slider",
+            "default": 0.22,
+            "min": 0.08,
+            "max": 0.45,
+            "step": 0.01,
+            "description": "Radius of the magnifier circle as a fraction of screen height."
+          }
+        ]
+      },
+      {
+        "label": "Motion & light",
+        "fields": [
+          {
+            "id": "floatStrength",
+            "label": "Float strength",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "Amount of gentle bob + sway of the floating panel. 0 = locked still."
+          },
+          {
+            "id": "parallaxStrength",
+            "label": "Pointer parallax",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "How much the panel turns to follow your pointer."
+          },
+          {
+            "id": "screenGlow",
+            "label": "Screen glow",
+            "type": "slider",
+            "default": 0.7,
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05,
+            "description": "Soft backlight bloom behind the panel. 0.5-0.9 reads premium."
+          },
+          {
+            "id": "accentColor",
+            "label": "Glow accent",
+            "type": "color",
+            "default": "#5b86ff",
+            "description": "Tint of the backlight bloom behind the panel."
+          }
+        ]
+      },
+      {
+        "label": "Backdrop",
+        "fields": [
+          {
+            "id": "bgTone1",
+            "label": "Background top",
+            "type": "color",
+            "default": "#11141f",
+            "description": "Centre/top of the radial backdrop gradient."
+          },
+          {
+            "id": "bgTone2",
+            "label": "Background edge",
+            "type": "color",
+            "default": "#05060c",
+            "description": "Outer edge of the radial backdrop gradient."
+          },
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false,
+            "description": "Drop the backdrop so the panel composites over your page section."
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading Font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
